@@ -1,0 +1,35 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { BattingGame } from "@/components/BattingGame";
+
+const TITLE = "사자 vs 호랑이 홈런 배팅";
+const DESCRIPTION =
+  "파란 유니폼 사자가 빨간 유니폼 호랑이의 공을 받아치는 야구 배팅 게임. 타이밍이 정확할수록 공이 멀리 날아가요.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return (
+    <main className="min-h-screen bg-background px-3 py-6 sm:px-6 sm:py-10">
+      <header className="mx-auto mb-5 max-w-4xl text-center">
+        <h1 className="font-display text-3xl sm:text-5xl">
+          <span className="text-primary">사자</span> vs{" "}
+          <span className="text-secondary">호랑이</span> 홈런 배팅
+        </h1>
+      </header>
+      <BattingGame />
+    </main>
+  );
+}
